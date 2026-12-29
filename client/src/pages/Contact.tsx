@@ -4,8 +4,10 @@ import { PageHeading, SectionLabel, SiteShell } from "@/components/SiteShell";
 import { releasedMusicHub } from "@/lib/commerceCatalog";
 import { safeExternalHref } from "@/lib/siteLinks";
 
-/** Inquiries are forwarded to the owner's inbox by FormSubmit (no server or database needed). */
-const INQUIRY_ENDPOINT = "https://formsubmit.co/ajax/nepkidproduction@gmail.com";
+/** Inquiries are forwarded to nepkidproduction@gmail.com by Web3Forms (no server or database needed). */
+const INQUIRY_ENDPOINT = "https://api.web3forms.com/submit";
+/** Public Web3Forms access key (safe to ship in the browser). */
+const WEB3FORMS_ACCESS_KEY = "7536bdc4-895e-4596-a526-6389a939d467";
 
 export default function Contact() {
   const formRef = useRef<HTMLFormElement>(null);
@@ -28,19 +30,19 @@ export default function Contact() {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
+        access_key: WEB3FORMS_ACCESS_KEY,
+        subject: `New inquiry: ${String(values.get("service") ?? "General inquiry")}`,
+        from_name: "Fendy S. Tulodo website",
         name: String(values.get("name") ?? ""),
         email: String(values.get("email") ?? ""),
+        replyto: String(values.get("email") ?? ""),
         service: String(values.get("service") ?? "General inquiry"),
         message: String(values.get("message") ?? ""),
-        _subject: `New inquiry: ${String(values.get("service") ?? "General inquiry")}`,
-        _replyto: String(values.get("email") ?? ""),
-        _template: "table",
-        _captcha: "false",
       }),
     })
       .then(async response => {
         const result = await response.json().catch(() => ({}));
-        if (!response.ok || result.success === false || result.success === "false") throw new Error("Inquiry failed");
+        if (!response.ok || result.success !== true) throw new Error("Inquiry failed");
         setSubmitted(true); setNotificationSent(true); setError(""); formRef.current?.reset();
       })
       .catch(() => { setError("Your inquiry could not be saved just now. Please try again in a moment."); })

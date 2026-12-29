@@ -14,7 +14,7 @@ Website portofolio statis (React + Vite), di-hosting di Cloudflare Pages.
 - Tulisan / musik / layanan tambahan: `client/src/lib/siteContent.ts`
 - Gaya & warna: `client/src/index.css`
 - Foto & logo: `client/public/images/`
-- Formulir kontak: dikirim lewat FormSubmit ke nepkidproduction@gmail.com (`client/src/pages/Contact.tsx`)
+- Formulir kontak: dikirim lewat Web3Forms ke nepkidproduction@gmail.com (`client/src/pages/Contact.tsx`)
 
 ## Lokal
 `pnpm install` lalu `pnpm dev`.
